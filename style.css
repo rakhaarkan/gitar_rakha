@@ -1,0 +1,160 @@
+body {
+  font-family: Arial, sans-serif;
+  padding: 20px;
+}
+
+#fretboard {
+  display: grid;
+  grid-template-rows: repeat(6, 1fr);
+  gap: 4px;
+  max-width: 1000px;
+}
+
+.string {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr);
+}
+
+.fret {
+  border: 1px solid #ccc;
+  height: 45px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  cursor: pointer;
+  background: #f9f9f9;
+}
+
+.fret:hover {
+  background: #eaeaea;
+}
+
+/* nanti dipakai */
+.fret.root { background: #ffcccc !important; }
+.fret.third { background: #cce5ff !important; }
+.fret.fifth { background: #ccffcc !important; }
+.fret.seventh { background: #e0ccff !important; }
+
+.fret.shape {
+  outline: 3px solid black;
+}
+
+.fret.muted {
+  background-color: #ddd;
+}
+
+.piano {
+    display: flex;
+    position: relative;
+}
+
+.white {
+  width: 4vw;
+  height: 220px;
+  background: white;
+  border: 1px solid black;
+  box-sizing: border-box;
+  position: relative;
+}
+
+.black {
+  position: absolute;
+  width: 2.5vw;
+  height: 140px;
+  background: black;
+  z-index: 2;
+  border-radius: 0 0 4px 4px;
+}
+
+.black:active {
+    background: #444;
+}
+
+.white.active {
+  background: #ffcccc;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.3);
+}
+
+.black.active {
+  background: #ffcccc;
+}
+
+.white.root,
+.black.root {
+  background-color: #ffcccc !important;
+}
+
+.white.third,
+.black.third {
+  background-color: #cce5ff !important;
+}
+
+.white.fifth,
+.black.fifth {
+  background-color: #ccffcc !important;
+}
+
+.white.seventh,
+.black.seventh {
+  background-color: #e0ccff !important;
+}
+
+.chord-legend {
+  margin: 20px 0;
+  padding: 15px;
+  background: #f8f9fa;
+  border-radius: 8px;
+  max-width: 300px;
+  font-family: sans-serif;
+}
+
+.chord-legend h3 {
+  margin-bottom: 10px;
+  font-size: 16px;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+.legend-color {
+  width: 18px;
+  height: 18px;
+  border-radius: 4px;
+  margin-right: 10px;
+}
+
+/* Samakan warna dengan fret */
+
+.legend-color.root {
+  background: #ffcccc;
+}
+
+.legend-color.third {
+  background: #cce5ff;
+}
+
+.legend-color.fifth {
+  background: #ccffcc;
+}
+
+.legend-color.seventh {
+  background: #e0ccff;
+}
+
+.fret-numbers {
+  display: grid;
+  grid-template-columns: repeat(16, 1fr); /* 12 fret + open */
+  margin-left: 0px; /* sesuaikan dengan lebar label string kalau ada */
+  margin-bottom: 10px;
+}
+
+.fret-number {
+  text-align: center;
+  font-size: 12px;
+  color: #b65959;
+  font-weight: bold;
+}

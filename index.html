@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Guitar Fretboard</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>Visualisasi Fretboard Gitar dan Piano</h1>
+<div style="margin-bottom: 15px;">
+  <select id="rootSelect"></select>
+  <select id="typeSelect"></select>
+</div>
+<br>
+<label style="display: none;">
+  <input type="checkbox" id="shapeMode">
+  Show common chord shapes
+</label>
+<div style="margin-bottom: 15px;">
+  <!--Root:
+  <select id="rootSelect"></select>
+
+  Chord:
+  <select id="typeSelect"></select>
+
+  Capo:-->
+  <input type="number" id="capoInput" value="0" min="0" max="12" style="display: none;">
+
+  <label style="display: none;">
+    <input type="checkbox" id="autoShape" style="display: none;" >
+    Auto Shape
+  </label>
+</div>
+
+<h2>Gitar</h2>
+<div class="fret-numbers" id="fretNumbers"></div>
+<div id="fretboard"></div>
+<br><br>
+<h2>Piano</h2>
+<div class="piano" id="piano"></div>
+<br><br>
+<div class="chord-legend">
+  <h3>Keterangan Warna Chord</h3>
+
+  <div class="legend-item">
+    <span class="legend-color root"></span>
+    <span>Root (Nada Dasar)</span>
+  </div>
+
+  <div class="legend-item">
+    <span class="legend-color third"></span>
+    <span>Third (Terts)</span>
+  </div>
+
+  <div class="legend-item">
+    <span class="legend-color fifth"></span>
+    <span>Fifth (Quint)</span>
+  </div>
+
+  <div class="legend-item">
+    <span class="legend-color seventh"></span>
+    <span>Seventh (Septim)</span>
+  </div>
+</div>
+<br><br>
+Rakha
+<script src="script.js"></script>
+</body>
+</html>
