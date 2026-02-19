@@ -8,11 +8,13 @@
 <body>
 
 <h1>Visualisasi Fretboard Gitar dan Piano</h1>
+<h3>pilih chord : <h3></h3>
 <div style="margin-bottom: 15px;">
   <select id="rootSelect"></select>
   <select id="typeSelect"></select>
 </div>
 <br>
+<div id="chordDisplay" class="chord-card"></div>
 <label style="display: none;">
   <input type="checkbox" id="shapeMode">
   Show common chord shapes
@@ -36,9 +38,14 @@
 <h2>Gitar</h2>
 <div class="fret-numbers" id="fretNumbers"></div>
 <div id="fretboard"></div>
+<br>
+<button id="playGuitar">Play Guitar Chord</button>
 <br><br>
 <h2>Piano</h2>
 <div class="piano" id="piano"></div>
+<br>
+<button id="playChordBtn">▶ Play Melody</button>
+<button id="playPatternBtn">🔁 Play Melody Pattern</button>
 <br><br>
 <div class="chord-legend">
   <h3>Keterangan Warna Chord</h3>
@@ -64,7 +71,7 @@
   </div>
 </div>
 <br><br>
-Rakha
+dibuat oleh : Rakha
 <script src="script.js"></script>
 </body>
 </html>

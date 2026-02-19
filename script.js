@@ -14,20 +14,20 @@ const STRINGS = [
 const CHORD_PATTERNS = {
 
   // Triads
-  maj:   { name: "Major", intervals: [0, 4, 7] },
-  min:   { name: "Minor", intervals: [0, 3, 7] },
-  dim:   { name: "Diminished", intervals: [0, 3, 6] },
-  aug:   { name: "Augmented", intervals: [0, 4, 8] },
-  sus2:  { name: "Sus2", intervals: [0, 2, 7] },
-  sus4:  { name: "Sus4", intervals: [0, 5, 7] },
+  maj:   { name: "Major", symbol: "", intervals: [0, 4, 7] },
+  min:   { name: "Minor", symbol: "m", intervals: [0, 3, 7] },
+  dim:   { name: "Diminished", symbol: "dim", intervals: [0, 3, 6] },
+  aug:   { name: "Augmented", symbol: "aug", intervals: [0, 4, 8] },
+  sus2:  { name: "Sus2", symbol: "sus2", intervals: [0, 2, 7] },
+  sus4:  { name: "Sus4", symbol: "sus4", intervals: [0, 5, 7] },
 
   // 7th
-  dom7:  { name: "Dominant 7", intervals: [0, 4, 7, 10] },
-  maj7:  { name: "Major 7", intervals: [0, 4, 7, 11] },
-  min7:  { name: "Minor 7", intervals: [0, 3, 7, 10] },
-  minMaj7:{ name: "Minor Major 7", intervals: [0, 3, 7, 11] },
-  dim7:  { name: "Diminished 7", intervals: [0, 3, 6, 9] },
-  m7b5:  { name: "Half Diminished", intervals: [0, 3, 6, 10] },
+  dom7:  { name: "Dominant 7", symbol: "7", intervals: [0, 4, 7, 10] },
+  maj7:  { name: "Major 7", symbol: "Maj7", intervals: [0, 4, 7, 11] },
+  min7:  { name: "Minor 7", symbol: "m7", intervals: [0, 3, 7, 10] },
+  minMaj7:{ name: "Minor Major 7", symbol: "mMaj7", intervals: [0, 3, 7, 11] },
+  dim7:  { name: "Diminished 7", symbol: "dim7", intervals: [0, 3, 6, 9] },
+  m7b5:  { name: "Half Diminished", symbol: "m7b5", intervals: [0, 3, 6, 10] },
 
   // Extended
   //dom9:  { name: "Dominant 9", intervals: [0, 4, 7, 10, 14] },
@@ -493,3 +493,132 @@ function renderFretNumbers() {
 
 // PASTIKAN ini dipanggil
 renderFretNumbers();
+
+function getCurrentChordMidis() {
+  const rootIndex = parseInt(rootSelect.value);
+  const patternKey = typeSelect.value;
+
+  const chordIntervals = generateChord(rootIndex, patternKey);
+  if (!chordIntervals) return [];
+
+  const midis = [];
+
+  document.querySelectorAll(".white, .black").forEach(key => {
+    const noteIndex = parseInt(key.dataset.index);
+    const midi = parseInt(key.dataset.midi);
+
+    chordIntervals.forEach(interval => {
+      if (noteIndex === interval % 12) {
+        midis.push(midi);
+      }
+    });
+  });
+
+  // urutkan dari rendah ke tinggi
+  midis.sort((a, b) => a - b);
+
+  return midis;
+}
+
+function playArpeggio(midis) {
+  const delay = 400; // ms antar nada
+
+  midis.forEach((midi, i) => {
+    setTimeout(() => {
+      triggerNoteByMidi(midi);
+    }, i * delay);
+  });
+}
+
+document.getElementById("playChordBtn")
+  .addEventListener("click", () => {
+
+    const midis = getCurrentChordMidis();
+    if (midis.length === 0) return;
+
+    playArpeggio(midis);
+});
+
+function playSlidingPattern(midis) {
+  const delay = 150; // jarak antar nada
+  let sequence = [];
+
+  // buat pola 3 nada geser
+  for (let i = 0; i < midis.length - 2; i++) {
+    sequence.push(midis[i]);
+    sequence.push(midis[i + 1]);
+    sequence.push(midis[i + 2]);
+  }
+
+  // mainkan berurutan
+  sequence.forEach((midi, index) => {
+    setTimeout(() => {
+      triggerNoteByMidi(midi);
+    }, index * delay);
+  });
+}
+
+document.getElementById("playPatternBtn")
+  .addEventListener("click", () => {
+
+    const midis = getCurrentChordMidis();
+    if (midis.length < 3) return;
+
+    playSlidingPattern(midis);
+});
+
+function updateChordDisplay() {
+  const rootIndex = parseInt(rootSelect.value);
+  const patternKey = typeSelect.value;
+
+  if (!CHORD_PATTERNS[patternKey]) return;
+
+  const rootName = NOTES[rootIndex];
+  const symbol = CHORD_PATTERNS[patternKey].symbol;
+
+  const display = document.getElementById("chordDisplay");
+  display.textContent = `Chord : ${rootName}${symbol}`;
+}
+
+rootSelect.addEventListener("change", () => {
+  highlightGeneratedChord();
+  updateChordDisplay();
+});
+
+typeSelect.addEventListener("change", () => {
+  highlightGeneratedChord();
+  updateChordDisplay();
+});
+
+updateChordDisplay();
+
+function playGuitarChord() {
+
+  const midis = getCurrentChordMidis();
+  if (midis.length === 0) return;
+
+  const limited = midis.slice(0, 6);
+
+  // 🔥 KALIBRASI MANUAL DI SINI
+  const STRUM_DELAYS = [
+    0,    // nada 1
+    75,   // nada 2
+    150,  // nada 3
+    210,  // nada 4
+    280,  // nada 5
+    360   // nada 6
+  ];
+
+  limited.forEach((midi, index) => {
+
+    const delay = STRUM_DELAYS[index] ?? 0;
+
+    setTimeout(() => {
+      playMidi(midi);
+    }, delay);
+
+  });
+}
+
+document.getElementById("playGuitar")
+  .addEventListener("click", playGuitarChord);
