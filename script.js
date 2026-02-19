@@ -449,7 +449,6 @@ function triggerNoteByMidi(midi) {
 
 function playMidi(targetMidi) {
 
-  // cari string terdekat sebagai sample dasar
   let closestString = 6;
   let smallestDiff = Infinity;
 
@@ -469,9 +468,18 @@ function playMidi(targetMidi) {
   const baseMidi = STRING_AUDIO[closestString].midi;
   source.playbackRate.value = Math.pow(2, (targetMidi - baseMidi) / 12);
 
-  source.connect(audioCtx.destination);
+  // 🔥 Tambah Gain Node
+  const gainNode = audioCtx.createGain();
+
+  // 🔥 Atur volume di sini (0.0 – 1.0 normal, bisa >1 kalau mau lebih keras)
+  gainNode.gain.value = 1; 
+
+  source.connect(gainNode);
+  gainNode.connect(audioCtx.destination);
+
   source.start();
 }
+
 
 const totalFrets = 15; // sesuaikan dengan jumlah fret kamu
 
